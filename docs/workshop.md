@@ -4,6 +4,25 @@ By the end of this session you’ll have a receipt photo in Cash Out or awaiting
 
 Bring a laptop, the owner’s WhatsApp phone, access to the sign-up email, and a sample MYR receipt with a legible merchant, total, currency and date. You’ll create GitHub, Vercel, Supabase and EzyChat Cloud accounts if needed. Receipt recognition uses a funded Anthropic API key. The EzyChat reporting agent also needs a working AI connection in its workspace.
 
+## Start here with Claude in Chrome
+
+1. On your laptop, open Chrome and install **Claude in Chrome** from [Anthropic’s extension page](https://claude.com/claude-in-chrome). Sign in, pin the extension from Chrome’s Extensions menu, and open its side panel.
+2. Open this workshop guide in a tab. Give Claude access to the workshop tabs when Chrome asks. Keep your WhatsApp phone beside you.
+3. Paste the prompt below into the Claude side panel. Claude handles available browser clicks. You handle the phone, sign-ins, verification codes, billing choices and secret fields yourself.
+
+> Help me complete this Cashflow OS V2 workshop from scratch. Read this guide and use Chrome to perform the setup with me, one checkpoint at a time. First help me make my own GitHub copy, create my Supabase database, run the linked schema and deploy my copy on Vercel. Pause while I enter passwords, codes, billing choices and API keys directly into the relevant sites. Never ask me to paste secrets into chat. For phone steps, tell me exactly what to tap and wait for me to say done.
+>
+> Ask me for the distinct names of my receipt input group and my internal report group. Walk me through making them, linking the owner’s WhatsApp phone and finding both groups in EzyChat Cloud. In Cashflow OS select the receipt input group. Set up the five-minute intake job, then help me test one receipt. In EzyChat connect the report lookup to my internal agent and preview the report for the internal report group. Show me the group name, figures, time zone and all seven selected days before saving. Use 08:00 Asia/Kuala_Lumpur. If a screen differs, describe what you see and wait for my choice. Finish by showing me the logged expense or review item and the saved schedule.
+
+## On your phone · Make the two WhatsApp groups
+
+1. Open **WhatsApp → Chats → New chat → New group** on the owner's phone. On Android you can also open the three-dot menu and choose **New group**.
+2. Choose a trusted internal participant, tap **Next** or the arrow, name the group **Business Receipts**, then tap **Create** or the checkmark.
+3. Open **Business Receipts**, tap its name, then **Group permissions** or **Group settings**. Set **Send messages** to **Only admins** (on versions with a toggle, turn off members’ permission to send). Check the participant list: the owner should be the sole admin.
+4. Repeat steps 1–2 for **Internal Cash Report**, adding only teammates authorised to see financial figures. If you already have a suitable internal team group, use that group and note its exact name.
+5. After linking WhatsApp to EzyChat in the steps below, send “Setup check” from the phone into each group. In the **EzyChat Cloud inbox**, search for each group by its exact name, open it, and verify the message. If either is missing, check the linked number and refresh the inbox.
+6. Select **Business Receipts** in **Cashflow OS → WhatsApp receipts → Find group**. Select **Internal Cash Report** later in **EzyChat → reporting agent → Scheduled tasks → Send to**. Send the sample receipt photo only after Cashflow OS confirms the input group is connected.
+
 ## 0–20 minutes · Create your copy and database
 
 1. Sign in to GitHub. Choose **Use this template → Create a new repository**. Put the copy under your own account. [Create your copy](https://github.com/kingsleylow123/cashflowos-ai-agents-v2/generate)
