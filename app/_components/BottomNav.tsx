@@ -21,8 +21,9 @@ const MORE: MoreTab[] = [
   { href: '/content', label: 'Content', ico: '📣' },
   { href: '/tasks', label: 'Tasks', ico: '✅' },
   { href: '/employees', label: 'AI Employees', ico: '🤖' },
-  { href: '/receipts', label: 'WhatsApp receipts', ico: '🧾' },
+  { href: '/receipts', label: 'Receipts', ico: '🧾' },
   { href: '/vault', label: 'Vault', ico: '🗄️' },
+  { href: '/connections', label: 'Connections', ico: '🔌' },
 ]
 
 export default function BottomNav() {

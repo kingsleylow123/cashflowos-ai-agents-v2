@@ -1,5 +1,6 @@
 import { supabase, supabaseConfigured } from '@/lib/supabase'
-import { rm } from '@/lib/records'
+import { rm, RECEIPT_AGENTS } from '@/lib/records'
+import Link from 'next/link'
 import Empty from '@/app/_components/Empty'
 import ApproveButtons from '@/app/_components/ApproveButtons'
 
@@ -46,6 +47,7 @@ async function getPending(): Promise<Pending[]> {
     .from('agent_actions')
     .select('id, agent_key, payload, proposed_at, expires_at')
     .eq('status', 'proposed')
+    .not('agent_key', 'in', `(${RECEIPT_AGENTS.join(',')})`)
     .order('proposed_at', { ascending: false })
   if (error) {
     console.error('[CFO] could not read proposals:', error.message)
@@ -105,7 +107,7 @@ export default async function Approvals() {
   return (
     <>
       <h1 className="ph">Approvals 🙋</h1>
-      <p className="cap">What your robots want to do — approve or reject here, or from Telegram. Same decision either way.</p>
+      <p className="cap">What your robots want to do — approve or reject here, or from Telegram. Same decision either way. Receipts from Telegram and WhatsApp wait in <Link href="/receipts">Receipts 🧾</Link>.</p>
 
       {/* ---- Pending: the "needs your YES" list ---- */}
       <p className="rowlabel">Pending{live.length ? ` (${live.length})` : ''}</p>

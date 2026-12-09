@@ -21,7 +21,7 @@ Bring a laptop, the owner’s WhatsApp phone, access to the sign-up email, and a
 3. Open **Business Receipts**, tap its name, then **Group permissions** or **Group settings**. Set **Send messages** to **Only admins** (on versions with a toggle, turn off members’ permission to send). Check the participant list: the owner should be the sole admin.
 4. Repeat steps 1–2 for **Internal Cash Report**, adding only teammates authorised to see financial figures. If you already have a suitable internal team group, use that group and note its exact name.
 5. After linking WhatsApp to EzyChat in the steps below, send “Setup check” from the phone into each group. In the **EzyChat Cloud inbox**, search for each group by its exact name, open it, and verify the message. If either is missing, check the linked number and refresh the inbox.
-6. Select **Business Receipts** in **Cashflow OS → WhatsApp receipts → Find group**. Select **Internal Cash Report** later in **EzyChat → reporting agent → Scheduled tasks → Send to**. Send the sample receipt photo only after Cashflow OS confirms the input group is connected.
+6. Select **Business Receipts** in **Cashflow OS → Receipts → Find group**. Select **Internal Cash Report** later in **EzyChat → reporting agent → Scheduled tasks → Send to**. Send the sample receipt photo only after Cashflow OS confirms the input group is connected.
 
 ## 0–20 minutes · Create your copy and database
 
@@ -47,14 +47,14 @@ Use a password manager to generate separate long random values. Put secrets only
 1. Create your EzyChat Cloud workspace, choose the linked-device option, and scan its QR with **WhatsApp → Linked devices** on the owner’s phone. Check that the correct WhatsApp number and both groups appear. [Cloud setup](https://ezychat.ai/guides/get-started-cloud)
 2. Use two groups: **Receipts** for input and your existing **internal team group** for the report. In Receipts, make the owner the sole admin and restrict posting to admins. The owner must control all devices linked to the sending account. EzyChat identifies an outgoing phone-account photo, which cannot distinguish two humans sharing that account. Give EzyChat staff distinct names other than the reserved label “phone”.
 3. In EzyChat **Admin → Settings → Integrations**, enable outside AI access. Copy the MCP address. Under the developer/manual token option, create an inbox-read token. Cashflow OS needs message and file reads. Add the address and token to Vercel and redeploy. [Integration guide](https://ezychat.ai/guides/connect-ai-assistant)
-4. Open your deployed site, enter the passcode, then **WhatsApp receipts** (on a phone, use **More**). Search the group name, verify its exact group ID, confirm the owner-only rule and connect it. Intake starts with new messages from that point.
+4. Open your deployed site, enter the passcode, then **Receipts** (on a phone, use **More**). Search the group name, verify its exact group ID, confirm the owner-only rule and connect it. Intake starts with new messages from that point.
 5. In Supabase **Cron → Jobs → Create job**, enable Cron and the HTTP extension if prompted. Name it **receipt-intake**, enter `*/5 * * * *`, select **HTTP request**, method **POST**, URL `https://YOUR-DEPLOYMENT/api/receipts/sync`. Add the header `Authorization` with value `Bearer YOUR_CRON_SECRET` and an empty JSON object as the body. Use your own deployment and secret. Save. [Supabase Cron quickstart](https://supabase.com/docs/guides/cron/quickstart)
 
 ## 35–48 minutes · File and review a receipt
 
-Use the linked owner's WhatsApp phone to send a clear MYR receipt photo to **Receipts**. Click **Check receipts now** in Cashflow OS for the class demo. Then check **Cash Out**. A clearly readable RM200.00 receipt files automatically. RM200.01 goes to **WhatsApp receipts → Awaiting review**. Compare it with the original in WhatsApp, correct any fields and approve or dismiss. Rechecking the same message or the exact same image bytes creates one expense. A fresh photograph of the same paper is a different file.
+Use the linked owner's WhatsApp phone to send a clear MYR receipt photo to **Receipts**. Click **Check receipts now** in Cashflow OS for the class demo. Then check **Cash Out**. A clearly readable RM200.00 receipt files automatically. RM200.01 goes to **Receipts → Waiting for you**. Compare it with the original in WhatsApp, correct any fields and approve or dismiss. Rechecking the same message or the exact same image bytes creates one expense. A fresh photograph of the same paper is a different file.
 
-Send a second test photo and let the five-minute job run. Refresh **WhatsApp receipts** and check **Last complete scan** advanced without pressing the button. If it hasn’t, inspect the Cron job’s HTTP response. A 401 means check the bearer secret. A 503 means check EzyChat, the selected group or the database setup.
+Send a second test photo and let the five-minute job run. Refresh **Receipts** and check **Last complete scan** advanced without pressing the button. If it hasn’t, inspect the Cron job’s HTTP response. A 401 means check the bearer secret. A 503 means check EzyChat, the selected group or the database setup.
 
 ## 48–60 minutes · Schedule the team report
 

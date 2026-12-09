@@ -1,24 +1,12 @@
-import { getRecords, getFunnel, rm } from '@/lib/records'
-import { supabase, supabaseConfigured } from '@/lib/supabase'
+import { getRecords, getFunnel, rm, getPendingCounts } from '@/lib/records'
 import FunnelBar from '@/app/_components/FunnelBar'
 import Stat from '@/app/_components/Stat'
 
 export const dynamic = 'force-dynamic'
 
-// Count of proposals still waiting on a human YES — the 🙋 number. Guarded so an
-// unconfigured/placeholder Supabase returns 0 instantly instead of hanging.
-async function proposedCount(): Promise<number> {
-  if (!supabaseConfigured) return 0
-  const { count, error } = await supabase
-    .from('agent_actions')
-    .select('id', { count: 'exact', head: true })
-    .eq('status', 'proposed')
-  if (error) return 0
-  return count ?? 0
-}
-
 export default async function Dashboard() {
-  const [rows, waiting] = await Promise.all([getRecords(), proposedCount()])
+  const [rows, counts] = await Promise.all([getRecords(), getPendingCounts()])
+  const waiting = counts.approvals + counts.receipts
   const funnel = getFunnel(rows)
 
   // ── The Money row ───────────────────────────────────────────────
@@ -48,7 +36,7 @@ export default async function Dashboard() {
         <Stat label="Cash Out" value={rm(cashOut)} />
         <Stat label="Net" value={rm(net)} />
         <Stat label="Who Owes Me" value={rm(owed)} />
-        <Stat label="🙋 Needs your YES" value={waiting} yes={waiting > 0} href="/approvals" />
+        <Stat label="🙋 Needs your YES" value={waiting} yes={waiting > 0} href={counts.receipts ? '/receipts' : '/approvals'} />
       </div>
     </>
   )

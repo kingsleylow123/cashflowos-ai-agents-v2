@@ -26,8 +26,9 @@ export const NAV_GROUPS: { label: string; tabs: { href: string; label: string }[
   { label: 'Robot', tabs: [
     { href: '/approvals', label: 'Approvals' },
     { href: '/employees', label: 'AI Employees' },
-    { href: '/receipts', label: 'WhatsApp receipts' },
+    { href: '/receipts', label: 'Receipts' },
     { href: '/vault', label: 'Vault' },
+    { href: '/connections', label: 'Connections' },
   ] },
 ]
 
@@ -37,7 +38,7 @@ export const TABS = NAV_GROUPS.flatMap(g => g.tabs)
 // `pendingCount` is an optional seam: pass it (from a server component that
 // already knows the number) to show the clay 🙋 badge on Approvals. We never
 // fetch here — a client nav must stay free of its own server round-trips.
-export default function Nav({ pendingCount }: { pendingCount?: number }) {
+export default function Nav({ pendingCount, receiptCount }: { pendingCount?: number; receiptCount?: number }) {
   const path = usePathname()
   return (
     <nav className="nav">
@@ -49,6 +50,9 @@ export default function Nav({ pendingCount }: { pendingCount?: number }) {
               <span>{t.label}</span>
               {t.href === '/approvals' && pendingCount ? (
                 <span className="nav-badge" aria-label={`${pendingCount} pending`}>{pendingCount}</span>
+              ) : null}
+              {t.href === '/receipts' && receiptCount ? (
+                <span className="nav-badge" aria-label={`${receiptCount} receipts to review`}>{receiptCount}</span>
               ) : null}
             </Link>
           ))}

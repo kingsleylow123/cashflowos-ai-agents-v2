@@ -53,15 +53,30 @@ export const todayISO = () => new Date().toISOString().slice(0, 10)
 
 // How many proposals are waiting for a YES right now (status 'proposed', unexpired).
 // Powers the 🙋 sidebar badge. Returns 0 before Supabase is wired (no hang).
+// Receipt robots. Their proposals live on the Receipts tab, not Approvals.
+export const RECEIPT_AGENTS = ['expense', 'vault']
+
+// The 🙋 numbers for the nav badges. Receipts = Telegram receipt proposals +
+// WhatsApp photos waiting for review. Approvals = every other proposal.
+export async function getPendingCounts(): Promise<{ approvals: number; receipts: number }> {
+  if (!supabaseConfigured) return { approvals: 0, receipts: 0 }
+  const now = new Date().toISOString()
+  const [other, tg, wa] = await Promise.all([
+    supabase.from('agent_actions').select('id', { count: 'exact', head: true })
+      .eq('status', 'proposed').gt('expires_at', now).not('agent_key', 'in', `(${RECEIPT_AGENTS.join(',')})`),
+    supabase.from('agent_actions').select('id', { count: 'exact', head: true })
+      .eq('status', 'proposed').gt('expires_at', now).in('agent_key', RECEIPT_AGENTS),
+    supabase.from('receipt_intake').select('message_id', { count: 'exact', head: true }).eq('stage', 'review'),
+  ])
+  return {
+    approvals: other.error ? 0 : other.count ?? 0,
+    receipts: (tg.error ? 0 : tg.count ?? 0) + (wa.error ? 0 : wa.count ?? 0),
+  }
+}
+
 export async function getPendingCount(): Promise<number> {
-  if (!supabaseConfigured) return 0
-  const { count, error } = await supabase
-    .from('agent_actions')
-    .select('id', { count: 'exact', head: true })
-    .eq('status', 'proposed')
-    .gt('expires_at', new Date().toISOString())
-  if (error) return 0
-  return count ?? 0
+  const c = await getPendingCounts()
+  return c.approvals + c.receipts
 }
 
 // ============================================================

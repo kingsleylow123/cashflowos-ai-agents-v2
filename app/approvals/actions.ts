@@ -26,6 +26,7 @@ export async function approveAction(id: number): Promise<{ ok: boolean; message:
   const claimed = await claim(id, approverId(), 'executing')
   if (!claimed) {
     revalidatePath('/approvals')
+  revalidatePath('/receipts')
     return { ok: false, message: 'Already handled — nothing changed.' }
   }
   // Keep the Telegram message in sync: strip its buttons + note the app decision.
@@ -41,6 +42,7 @@ export async function approveAction(id: number): Promise<{ ok: boolean; message:
     )
   }
   revalidatePath('/approvals')
+  revalidatePath('/receipts')
   revalidatePath('/')
   return outcome.ok
     ? { ok: true, message: plain(summarizeResult(outcome.result)) }
@@ -52,6 +54,7 @@ export async function rejectAction(id: number): Promise<{ ok: boolean; message: 
   const claimed = await claim(id, approverId(), 'rejected')
   if (!claimed) {
     revalidatePath('/approvals')
+  revalidatePath('/receipts')
     return { ok: false, message: 'Already handled — nothing changed.' }
   }
   if (claimed.notify_chat_id && claimed.notify_message_id) {
@@ -60,5 +63,6 @@ export async function rejectAction(id: number): Promise<{ ok: boolean; message: 
   }
   await logRun(claimed.agent_key, 'rejected', { action_id: id, by: approverId() ?? 'app' })
   revalidatePath('/approvals')
+  revalidatePath('/receipts')
   return { ok: true, message: 'Rejected — nothing was done.' }
 }
